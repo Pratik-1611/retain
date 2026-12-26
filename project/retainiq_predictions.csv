@@ -1,0 +1,21 @@
+rank,id,name,gender,actual_churn,predicted_churn,probability_percent,split
+1,CUS-01,Aarav Desai,Male,0,0,0.1263,Train
+2,CUS-02,Ananya Shah,Female,0,0,0.3195,Train
+3,CUS-05,Dev Parmar,Male,0,0,1.1099,Train
+4,CUS-03,Rohan Patel,Male,0,0,1.4463,Train
+5,CUS-04,Meera Joshi,Female,0,0,1.6643,Test
+6,CUS-09,Vivaan Trivedi,Male,0,0,5.3179,Train
+7,CUS-07,Krish Solanki,Male,0,0,5.4094,Train
+8,CUS-06,Riya Mehta,Female,0,0,10.4103,Train
+9,CUS-10,Isha Vyas,Female,0,0,20.9295,Train
+10,CUS-11,Yash Bhatt,Male,1,1,71.7938,Train
+11,CUS-08,Nisha Rana,Female,0,1,73.3975,Test
+12,CUS-12,Diya Shah,Female,1,1,91.0670,Train
+13,CUS-13,Arjun Patel,Male,1,1,91.6974,Test
+14,CUS-16,Kiara Dave,Female,1,1,92.3963,Test
+15,CUS-14,Kavya Desai,Female,1,1,94.8786,Train
+16,CUS-15,Ved Mehta,Male,1,1,97.4125,Train
+17,CUS-18,Myra Parmar,Female,1,1,99.1755,Train
+18,CUS-19,Ishaan Shah,Male,1,1,99.7694,Train
+19,CUS-17,Dhruv Rana,Male,1,1,99.8776,Train
+20,CUS-20,Aditi Solanki,Female,1,1,99.9513,Train

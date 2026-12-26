@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const base=fs.existsSync(__dirname+'/dist/model.js')?'./dist/':'./';
+const D=require(base+'data.js'),M=require(base+'model.js');
+const a=M.train(D),b=M.train(D),rows=M.ranking(D,a.model);
+assert.equal(D.length,20);assert.equal(new Set(D.map(r=>r.name)).size,20);assert.equal(new Set(D.map(r=>r.id)).size,20);
+assert.equal(D.filter(r=>r.gender==='Male').length,10);assert.equal(D.filter(r=>r.gender==='Female').length,10);
+assert.equal(D.filter(r=>r.churn===1).length,10);assert.equal(D.filter(r=>r.churn===0).length,10);
+assert.equal(a.tr.length,16);assert.equal(a.te.length,4);assert.equal(a.tr.filter(r=>r.churn===1).length,8);assert.equal(a.te.filter(r=>r.churn===1).length,2);
+assert(a.te.every(r=>!a.tr.some(q=>q.id===r.id)));assert(D.every(M.validate));assert.deepEqual(a.model.coef,b.model.coef);
+assert.deepEqual(a.metrics,b.metrics);assert.equal(a.metrics.tp,2);assert.equal(a.metrics.tn,1);assert.equal(a.metrics.fp,1);assert.equal(a.metrics.fn,0);
+assert.equal(a.metrics.accuracy,.75);assert.equal(a.metrics.precision,2/3);assert.equal(a.metrics.recall,1);assert.equal(a.metrics.f1,.8);
+assert(rows.every((r,i)=>r.prob>=0&&r.prob<=1&&(i===0||r.prob>=rows[i-1].prob)&&r.pred===(r.prob>=.5?1:0)));
+const diya=D.find(r=>r.name==='Diya Shah');assert.equal((a.model.probability(diya)*100).toFixed(1),'91.1');assert.equal((a.model.probability({...diya,tickets:1})*100).toFixed(1),'63.4');
+assert.equal(M.validate({...diya,bill:0}),false);assert.equal(M.validate({...diya,monthly:2}),false);
+assert.deepEqual(M.train(D.map(r=>r.split==='Test'?{...r,churn:1-r.churn}:r)).model.coef,a.model.coef);
+console.log('PASS: 20 unique fictional records, 10/10 gender and label balance, 16/4 disjoint split, deterministic logistic regression, no test labels used in fitting, all metrics, probability bounds, sorted ranking, validation and what-if predictions.');
+console.log('Results: Accuracy 75%, Precision 66.7%, Recall 100%, F1 80%; TN 1, FP 1, FN 0, TP 2. Diya: 91.1% => 63.4%');

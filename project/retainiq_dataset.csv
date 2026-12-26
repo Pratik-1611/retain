@@ -1,0 +1,21 @@
+id,name,gender,tenure_months,monthly_bill_inr,support_tickets_90d,late_payments_90d,monthly_contract,churn,split
+CUS-01,Aarav Desai,Male,60,499,0,0,0,0,Train
+CUS-02,Ananya Shah,Female,48,699,0,0,0,0,Train
+CUS-03,Rohan Patel,Male,36,899,1,0,0,0,Train
+CUS-04,Meera Joshi,Female,42,999,1,0,0,0,Test
+CUS-05,Dev Parmar,Male,24,599,0,1,0,0,Train
+CUS-06,Riya Mehta,Female,18,799,1,0,1,0,Train
+CUS-07,Krish Solanki,Male,30,1099,2,0,0,0,Train
+CUS-08,Nisha Rana,Female,12,1099,3,1,1,0,Test
+CUS-09,Vivaan Trivedi,Male,20,899,1,1,0,0,Train
+CUS-10,Isha Vyas,Female,10,699,1,1,1,0,Train
+CUS-11,Yash Bhatt,Male,15,1099,3,1,1,1,Train
+CUS-12,Diya Shah,Female,8,999,4,2,1,1,Train
+CUS-13,Arjun Patel,Male,5,1299,4,1,1,1,Test
+CUS-14,Kavya Desai,Female,9,1399,3,2,1,1,Train
+CUS-15,Ved Mehta,Male,4,1199,5,2,1,1,Train
+CUS-16,Kiara Dave,Female,14,1499,2,2,1,1,Test
+CUS-17,Dhruv Rana,Male,2,1699,6,3,1,1,Train
+CUS-18,Myra Parmar,Female,6,1599,5,2,1,1,Train
+CUS-19,Ishaan Shah,Male,3,1499,6,3,1,1,Train
+CUS-20,Aditi Solanki,Female,1,1799,7,3,1,1,Train
